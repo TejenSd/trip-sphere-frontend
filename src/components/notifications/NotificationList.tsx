@@ -1,6 +1,5 @@
 import React from 'react';
 import { Bell, Clock, UserPlus, CheckCircle2, MessageSquare, Star } from 'lucide-react';
-import { Avatar } from '@/components/common/Avatar';
 import { formatRelativeDate } from '@/utils/formatDate';
 import type { Notification } from '@/types/notification';
 import { cn } from '@/utils/cn';

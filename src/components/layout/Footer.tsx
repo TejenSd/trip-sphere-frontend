@@ -1,6 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Github, X as XIcon, Linkedin, MapPin, Clock, Phone } from 'lucide-react';
+import { Mail, Github, X as XIcon, Linkedin } from 'lucide-react';
 
 export const Footer = () => {
   return (

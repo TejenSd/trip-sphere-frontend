@@ -1,5 +1,4 @@
 import React from 'react';
-import { ChevronsUpDown } from 'lucide-react';
 import { Select } from '@/components/common/Select';
 import { SORT_OPTIONS } from '@/utils/constants';
 import type { TripSort as TripSortType } from '@/types/trip';

@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Heart, Waves, Mountain, Backpack, MapPin, Users, Calendar, Star, Route, Shield, Sparkles } from 'lucide-react';
+import { Waves, Mountain, Backpack, MapPin, Users, Calendar, Star, Route, Shield, Sparkles } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ImageCarousel } from '@/components/common/ImageCarousel';
 import { Button } from '@/components/common/Button';
 import { TRAVEL_CATEGORIES } from '@/utils/constants';
-import { Card, CardHeader, CardContent, CardFooter } from '@/components/common/Card';
+import { Card } from '@/components/common/Card';
 
 interface Feature {
   icon: React.ElementType;
@@ -168,15 +168,18 @@ export const LandingPage = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <Card key={feature.title} hoverable className="p-8 animate-fade-in-up" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 flex-shrink-0" className={feature.color}>
-                  <feature.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
-                <p className="text-slate-600 leading-relaxed text-sm">{feature.description}</p>
-              </Card>
-            ))}
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <Card key={feature.title} hoverable className="p-8 animate-fade-in-up" style={{ animationDelay: `${index * 0.1}s` }}>
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 flex-shrink-0 ${feature.color}`}>
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm">{feature.description}</p>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
