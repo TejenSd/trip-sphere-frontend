@@ -1,0 +1,78 @@
+export const API_ENDPOINTS = {
+  AUTH: {
+    REGISTER: '/auth/register',
+    LOGIN: '/auth/login',
+    REFRESH: '/auth/refresh',
+    LOGOUT: '/auth/logout',
+    ME: '/users/me',
+    PROFILE: (id: string) => `/users/${id}`,
+    UPDATE_PROFILE: '/users/me',
+  },
+  TRIPS: {
+    LIST: '/trips',
+    DETAIL: (id: string) => `/trips/${id}`,
+    CREATE: '/trips',
+    UPDATE: (id: string) => `/trips/${id}`,
+    DELETE: (id: string) => `/trips/${id}`,
+    PUBLISH: (id: string) => `/trips/${id}/publish`,
+    MY_TRIPS: '/trips/my',
+  },
+  CATEGORIES: '/categories',
+  DESTINATIONS: '/destinations',
+  IMAGES: {
+    UPLOAD: (tripId: string) => `/trips/${tripId}/images`,
+    DELETE: (tripId: string, imageId: string) => `/trips/${tripId}/images/${imageId}`,
+  },
+  ITINERARY: {
+    LIST: (tripId: string) => `/trips/${tripId}/itinerary`,
+    CREATE: (tripId: string) => `/trips/${tripId}/itinerary`,
+    UPDATE: (tripId: string, dayId: string) => `/trips/${tripId}/itinerary/${dayId}`,
+    DELETE: (tripId: string, dayId: string) => `/trips/${tripId}/itinerary/${dayId}`,
+  },
+  PARTICIPATION: {
+    JOIN_REQUEST: (tripId: string) => `/trips/${tripId}/join-requests`,
+    LIST_REQUESTS: (tripId: string) => `/trips/${tripId}/join-requests`,
+    RESPOND: (requestId: string) => `/join-requests/${requestId}/respond`,
+    PARTICIPANTS: (tripId: string) => `/trips/${tripId}/participants`,
+    LEAVE: (tripId: string) => `/trips/${tripId}/leave`,
+  },
+  SAVED: {
+    TOGGLE: (tripId: string) => `/trips/${tripId}/save`,
+    MY_SAVED: '/users/me/saved-trips',
+  },
+  LIKES: {
+    TOGGLE: (tripId: string) => `/trips/${tripId}/like`,
+  },
+  COMMENTS: {
+    LIST: (tripId: string) => `/trips/${tripId}/comments`,
+    CREATE: (tripId: string) => `/trips/${tripId}/comments`,
+    UPDATE: (id: string) => `/comments/${id}`,
+    DELETE: (id: string) => `/comments/${id}`,
+  },
+  REVIEWS: {
+    LIST: (tripId: string) => `/trips/${tripId}/reviews`,
+    CREATE: (tripId: string) => `/trips/${tripId}/reviews`,
+    UPDATE: (id: string) => `/reviews/${id}`,
+    DELETE: (id: string) => `/reviews/${id}`,
+  },
+  FOLLOWS: {
+    TOGGLE: (userId: string) => `/users/${userId}/follow`,
+    FOLLOWING: '/users/me/following',
+    FOLLOWERS: '/users/me/followers',
+  },
+  NOTIFICATIONS: {
+    LIST: '/notifications',
+    MARK_READ: (id: string) => `/notifications/${id}/read`,
+    MARK_ALL_READ: '/notifications/read-all',
+  },
+  ADMIN: {
+    USERS: '/admin/users',
+    USER_ROLE: (id: string) => `/admin/users/${id}/role`,
+    USER_STATUS: (id: string) => `/admin/users/${id}/status`,
+    TRIPS: '/admin/trips',
+    TRIP_DELETE: (id: string) => `/admin/trips/${id}`,
+    REPORTS: '/admin/reports',
+    CATEGORIES: '/admin/categories',
+    CATEGORY_DETAIL: (id: string) => `/admin/categories/${id}`,
+  },
+} as const;
